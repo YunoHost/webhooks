@@ -281,8 +281,8 @@ async def github(request):
             issue_title = request.json["issue"]["title"]
             comment = request.json["comment"]["body"].replace("\r\n", " ")
 
-            # Don't notify the !testme comments
-            if comment.strip().startswith("!testme"):
+            # Don't notify bot command comments.
+            if comment.strip().startswith(("!testme", "!security")):
                 return empty()
 
             if len(comment) > 120:
